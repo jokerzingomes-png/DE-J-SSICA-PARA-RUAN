@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Ruan ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#3d1230;--fundo2:#7a2a55;--papel:#fff6f7;--tinta:#4a1e38;--rosa:#c93d6e;--ouro:#f2c48d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Lora,Georgia,serif;color:var(--tinta);background:radial-gradient(circle at 50% 25%,var(--fundo2),var(--fundo) 75%);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+#livro{position:relative;z-index:1;width:100%;max-width:460px;height:100%;max-height:720px;perspective:1400px}
+#folha{height:100%;background:var(--papel);border-radius:8px 20px 20px 8px;box-shadow:6px 6px 0 #ecd3da,11px 11px 0 #d9b4c0,0 24px 50px #0007;display:flex;flex-direction:column;padding:26px 22px 20px 34px;transform-origin:left center;position:relative}
+#folha::before{content:"";position:absolute;left:13px;top:20px;bottom:20px;border-left:2px dashed #d98ca6}
+#conteudo{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;text-align:center;padding:0 4px}
+#miolo{margin:auto 0;padding:8px 0}
+h1{font-family:Parisienne,cursive;font-weight:400;font-size:clamp(2.3rem,10vw,3rem);line-height:1.3}
+#texto{font-size:clamp(1.05rem,4.6vw,1.2rem);line-height:1.85;overflow-wrap:break-word}
+.coracao{font-size:2.4rem;color:var(--rosa);display:block;margin:0 0 16px;animation:pulsar 1.8s ease-in-out infinite}
+.pequeno{font-size:1.4rem;margin-bottom:10px}
+#numero{text-align:center;font-style:italic;font-size:.85rem;opacity:.65;margin:10px 0}
+#botoes{display:flex;gap:10px;flex-wrap:wrap}
+button{flex:1;min-width:130px;min-height:52px;border:2px solid var(--rosa);border-radius:40px;background:var(--rosa);color:#fff;font:600 1rem Lora,Georgia,serif;cursor:pointer;transition:transform .2s,box-shadow .2s;touch-action:manipulation}
+button.voltar{background:transparent;color:var(--rosa)}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 18px #c93d6e55}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.sai-frente{animation:saiF .35s ease-in forwards}.entra-frente{animation:entraF .5s ease-out}
+.sai-tras{animation:saiT .35s ease-in forwards}.entra-tras{animation:entraT .5s ease-out}
+@keyframes saiF{to{transform:rotateY(-75deg);opacity:0}}
+@keyframes entraF{from{transform:translateX(30px) scale(.97);opacity:0}}
+@keyframes saiT{to{transform:translateX(30px) scale(.97);opacity:0}}
+@keyframes entraT{from{transform:rotateY(-75deg);opacity:0}}
+@keyframes pulsar{50%{transform:scale(1.14)}}
+.voa{position:fixed;bottom:-30px;pointer-events:none;color:#ffb3c9;animation:subir linear infinite;opacity:0}
+@keyframes subir{15%{opacity:.6}to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}.voa{display:none}}
+</style>
+</head>
+<body>
+<main id="livro">
+  <div id="folha">
+    <div id="conteudo" tabindex="0" aria-live="polite"><div id="miolo"></div></div>
+    <p id="numero"></p>
+    <div id="botoes"></div>
+  </div>
+</main>
+<script>
+const mensagens = [
+"Quando penso em felicidade, penso em você. Quando penso em futuro, te vejo ao meu lado. Quando penso em amor, só consigo imaginar o que sinto por você.Existem bilhões de pessoas no mundo, mas meu coração escolheu você. E que escolha incrível ele fez! Você é a pessoa que completa meus silêncios, que entende meus olhares e que faz meu coração bater mais forte. Sou infinitamente grata por ter você na minha vida. Eu te amo muito",
+"eu amo tanto você. ultimamente tenho sentido tanto medo de ter perder, pq eu tenho uma certeza gigantesca no meu coração que vc é o amor da minha vida e pra vida eu amo você eu preciso de você cmg todos os dias você curou e cura feridas que não foram causadas por ti. você é incrível e o meu mundo sem vc seria escuro, eu te amoo muito meu amor!",
+"De todas as coisas que desejo conquistar nessa vida,nenhuma se compara com o sonho de ter vc comigo, quero ser seu lar nos dias difíceis, seu abraço depois de um dia cansativo e a pessoa com quem vc vai compartilhar suas maiores alegrias.",
+"Que nosso amor amadurecer com o tempo. Se existe algo que peço a Deus para o meu futuro, é que Ele me permita viver uma vida inteira tendo você como minha escolha, meu amor e minha família",
+"antes do ano acabar, espero que você saiba o quanto a sua presença tem significado pra mim. eu tava lidando com algumas coisas que nunca cheguei a falar, mas estar perto de você me fazia esquecer delas por um tempo. obrigado pelas conversas e por todos os momentos simples que me deram um motivo pra me sentir bem, mesmo quando a vida não tava, e msm vc longe de mim eu sinto um amor imenso por você."
+];
+
+const folha = document.getElementById("folha");
+const conteudo = document.getElementById("conteudo");
+const miolo = document.getElementById("miolo");
+const numero = document.getElementById("numero");
+const botoes = document.getElementById("botoes");
+let pagina = -1, virando = false;
+
+function botao(rotulo, destino, classe){
+  const b = document.createElement("button");
+  b.textContent = rotulo;
+  if(classe) b.className = classe;
+  b.onclick = () => virar(destino);
+  botoes.appendChild(b);
+}
+
+function mostrar(){
+  miolo.innerHTML = "";
+  botoes.innerHTML = "";
+  if(pagina < 0){
+    miolo.innerHTML = '<span class="coracao">♥</span><h1>Preparei uma coisinha especial para você, Ruan ❤️</h1>';
+    numero.textContent = "";
+    botao("Começar a ler ❤️", 0);
+  } else {
+    const ultima = pagina === mensagens.length - 1;
+    miolo.innerHTML = '<span class="coracao pequeno">' + (ultima ? "✨ ♥ ✨" : "♥") + '</span><p id="texto"></p>';
+    document.getElementById("texto").textContent = mensagens[pagina];
+    numero.textContent = "Página " + (pagina + 1) + " de " + mensagens.length;
+    botao("Página anterior", pagina - 1, "voltar");
+    if(ultima) botao("Ler novamente ❤️", 0);
+    else botao("Próxima página", pagina + 1);
+  }
+  conteudo.scrollTop = 0;
+}
+
+function virar(destino){
+  if(virando) return;
+  virando = true;
+  const sentido = destino > pagina ? "frente" : "tras";
+  folha.className = "sai-" + sentido;
+  setTimeout(() => {
+    pagina = destino;
+    mostrar();
+    folha.className = "entra-" + sentido;
+    setTimeout(() => { folha.className = ""; virando = false; }, 500);
+  }, 350);
+}
+
+for(let i = 0; i < 16; i++){
+  const s = document.createElement("span");
+  s.className = "voa";
+  s.textContent = i % 3 ? "♥" : "✦";
+  s.style.left = (i * 6.3 + 2) + "%";
+  s.style.fontSize = (10 + i % 5 * 4) + "px";
+  s.style.animationDuration = (11 + i % 6 * 2) + "s";
+  s.style.animationDelay = (i * 1.3 % 11) + "s";
+  s.setAttribute("aria-hidden", "true");
+  document.body.appendChild(s);
+}
+mostrar();
+</script>
+</body>
+</html>
